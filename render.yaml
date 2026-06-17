@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: seans
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      # Ключ GROQ для ИИ-помощника «ЫЫ». Значение НЕ хранится в коде —
+      # задайте его в панели Render (Environment). Без ключа ИИ просто
+      # отвечает, что не подключён; остальной сайт работает как обычно.
+      - key: GROQ_API_KEY
+        sync: false
